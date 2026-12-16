@@ -2,7 +2,7 @@
 
 ## Install from DMG
 
-1. Download `MyMdApp-0.1.0-arm64.dmg` from the [Releases](https://github.com/korenskoy/MyMdApp/releases) page.
+1. Download `MyMdApp-0.2.0-arm64.dmg` from the [Releases](https://github.com/korenskoy/MyMdApp/releases) page.
 2. Open the DMG and drag `MyMdApp.app` to `/Applications`.
 3. The build is ad-hoc signed, so macOS blocks it on first launch until the quarantine flag is removed:
 
@@ -54,7 +54,7 @@ scripts/build-dmg.sh
 The script builds both targets (`MyMdApp` and the Quick Look extension `MyMdAppQuickLook`), verifies the ad-hoc signature and arm64 binary, checks that the web resources and the Quick Look appex are in the bundle, then creates:
 
 - `build/Build/Products/Release/MyMdApp.app`
-- `dist/MyMdApp-0.1.0-arm64.dmg`
+- `dist/MyMdApp-0.2.0-arm64.dmg`
 
 `diskutil image create` is tried first; if it fails, the script falls back to `hdiutil create -srcfolder`.
 

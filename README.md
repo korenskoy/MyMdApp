@@ -28,7 +28,7 @@ The app is ad-hoc signed (no Apple Developer ID), so macOS will ask you to confi
 
 ## Install
 
-1. Download `MyMdApp-0.1.0-arm64.dmg` from [Releases](https://github.com/korenskoy/MyMdApp/releases).
+1. Download `MyMdApp-0.2.0-arm64.dmg` from [Releases](https://github.com/korenskoy/MyMdApp/releases).
 2. Open the DMG and drag `MyMdApp.app` to `/Applications`.
 3. Remove the quarantine flag:
 
