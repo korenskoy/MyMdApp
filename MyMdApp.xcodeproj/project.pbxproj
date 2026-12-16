@@ -724,7 +724,7 @@
 			repositoryURL = "https://github.com/korenskoy/markdownkit";
 			requirement = {
 				kind = revision;
-				revision = 5fc5b88f360e726d88a74a779755173f2b20c21d;
+				revision = ce48edb0179a526aefd04544b40607ea6eca8a82;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
