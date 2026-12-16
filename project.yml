@@ -1,0 +1,63 @@
+name: MyMdApp
+options:
+  bundleIdPrefix: com.korenskoy
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ARCHS: arm64
+    ONLY_ACTIVE_ARCH: YES
+    SWIFT_STRICT_CONCURRENCY: minimal
+    ENABLE_HARDENED_RUNTIME: NO
+    ENABLE_APP_SANDBOX: NO
+    DEAD_CODE_STRIPPING: YES
+targets:
+  MyMdApp:
+    type: application
+    platform: macOS
+    sources:
+      - path: MyMdApp
+        excludes:
+          - Resources/web
+          - Info.plist
+      - path: MyMdApp/Resources/web
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.korenskoy.mymdapp
+        PRODUCT_NAME: MyMdApp
+        INFOPLIST_FILE: MyMdApp/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_REQUIRED: YES
+        DEVELOPMENT_TEAM: ""
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+    dependencies:
+      - target: MyMdAppQuickLook
+        embed: true
+  MyMdAppQuickLook:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: MyMdAppQuickLook
+      - path: MyMdApp/Resources/web
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.korenskoy.mymdapp.quicklook
+        PRODUCT_NAME: MyMdAppQuickLook
+        INFOPLIST_FILE: MyMdAppQuickLook/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_REQUIRED: YES
+        DEVELOPMENT_TEAM: ""
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        CODE_SIGN_ENTITLEMENTS: MyMdAppQuickLook/MyMdAppQuickLook.entitlements

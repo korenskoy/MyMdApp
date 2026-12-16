@@ -1,0 +1,297 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--mymd-bg, #ffffff);
+  color: var(--mymd-text, #24292f);
+  overflow: hidden;
+}
+
+#editor {
+  height: 100vh;
+}
+
+.vditor {
+  --border-color: var(--mymd-border, #d0d7de);
+  --second-color: var(--mymd-border, #d0d7de);
+  --panel-background-color: var(--mymd-surface, #f6f8fa);
+  --panel-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+  --toolbar-background-color: var(--mymd-surface, #f6f8fa);
+  --toolbar-icon-color: var(--mymd-secondary, #57606a);
+  --toolbar-icon-hover-color: var(--mymd-accent, #2563eb);
+  --toolbar-height: 36px;
+  --toolbar-divider-margin-top: 9px;
+  --textarea-background-color: var(--mymd-bg, #ffffff);
+  --textarea-text-color: var(--mymd-text, #24292f);
+  --ir-heading-color: var(--mymd-accent, #2563eb);
+  --ir-title-color: var(--mymd-secondary, #57606a);
+  --ir-bi-color: var(--mymd-secondary, #57606a);
+  --ir-link-color: var(--mymd-accent, #2563eb);
+  --ir-bracket-color: var(--mymd-secondary, #57606a);
+  --ir-paren-color: var(--mymd-secondary, #57606a);
+  --blockquote-border-color: var(--mymd-border, #d0d7de);
+  --blockquote-color: var(--mymd-secondary, #57606a);
+  --blockquote-text-color: var(--mymd-secondary, #57606a);
+  --heading-border-color: var(--mymd-border, #d0d7de);
+  --resize-icon-color: var(--mymd-border, #d0d7de);
+  --resize-background-color: var(--mymd-surface, #f6f8fa);
+  background: var(--mymd-bg, #ffffff);
+  height: 100vh;
+  border: 0 !important;
+}
+
+.vditor-toolbar {
+  background-color: var(--mymd-surface) !important;
+  border-bottom: 1px solid var(--mymd-border) !important;
+  padding: 0 10px !important;
+}
+
+.vditor-toolbar__item .vditor-tooltipped {
+  color: var(--mymd-secondary) !important;
+  height: 36px;
+  width: 28px;
+}
+
+.vditor-toolbar__item .vditor-tooltipped:hover {
+  color: var(--mymd-accent) !important;
+  background-color: var(--mymd-accent-soft) !important;
+  border-radius: 5px;
+}
+
+.vditor-toolbar__divider {
+  border-left-color: var(--mymd-border) !important;
+}
+
+.vditor-panel,
+.vditor-hint {
+  background-color: var(--mymd-surface) !important;
+  border: 1px solid var(--mymd-border);
+}
+
+.vditor-hint button,
+.vditor-panel button {
+  color: var(--mymd-text) !important;
+}
+
+.vditor-hint button:hover,
+.vditor-panel button:hover {
+  background-color: var(--mymd-accent-soft) !important;
+  color: var(--mymd-accent) !important;
+}
+
+.vditor-ir {
+  background: var(--mymd-bg) !important;
+}
+
+html body .vditor-ir .vditor-reset,
+html body .vditor-reset {
+  color: var(--mymd-text) !important;
+  background: transparent !important;
+  font-family: var(--mymd-font) !important;
+  font-size: var(--mymd-font-size, 15px) !important;
+  line-height: 1.68 !important;
+  max-width: 900px !important;
+  padding: 28px 44px 140px !important;
+  min-height: 70vh;
+  caret-color: var(--mymd-accent);
+}
+
+html body .vditor-reset ::selection {
+  background: var(--mymd-selection);
+  color: var(--mymd-text);
+}
+
+html body .vditor-reset h1,
+html body .vditor-reset h2,
+html body .vditor-reset h3,
+html body .vditor-reset h4,
+html body .vditor-reset h5,
+html body .vditor-reset h6 {
+  color: var(--mymd-text) !important;
+  border-bottom-color: var(--mymd-border) !important;
+  font-weight: 650;
+}
+
+html body .vditor-reset h1 { font-size: 1.9em; }
+html body .vditor-reset h2 { font-size: 1.5em; }
+html body .vditor-reset h3 { font-size: 1.25em; }
+
+html body .vditor-reset a {
+  color: var(--mymd-accent) !important;
+}
+
+html body .vditor-reset code {
+  font-family: var(--mymd-mono) !important;
+  font-size: 0.88em !important;
+}
+
+html body .vditor-reset code:not(.hljs):not(.highlight-chroma) {
+  background-color: var(--mymd-code-bg) !important;
+  color: var(--mymd-accent) !important;
+  border-radius: 4px;
+  padding: 0.14em 0.38em;
+}
+
+html body .vditor-reset pre {
+  background-color: var(--mymd-code-bg) !important;
+  border: 1px solid var(--mymd-border) !important;
+  border-radius: 8px;
+  color: var(--mymd-text) !important;
+}
+
+html body .vditor-reset pre code {
+  color: var(--mymd-text) !important;
+  background: transparent !important;
+}
+
+html body .vditor-reset blockquote {
+  border-left: 3px solid var(--mymd-accent) !important;
+  background-color: transparent !important;
+  color: var(--mymd-secondary) !important;
+}
+
+html body .vditor-reset table tr {
+  border-top-color: var(--mymd-border) !important;
+  background-color: transparent !important;
+}
+
+html body .vditor-reset table td,
+html body .vditor-reset table th {
+  border-color: var(--mymd-border) !important;
+}
+
+html body .vditor-reset table tbody tr:nth-child(2n) {
+  background-color: var(--mymd-surface) !important;
+}
+
+html body .vditor-reset hr {
+  background-color: var(--mymd-border) !important;
+}
+
+html body .vditor-reset mark {
+  background: var(--mymd-accent-soft);
+  color: var(--mymd-text);
+}
+
+html body .vditor-reset kbd {
+  color: var(--mymd-text) !important;
+  background: var(--mymd-surface) !important;
+  border-color: var(--mymd-border) !important;
+  box-shadow: none !important;
+}
+
+html body .vditor-reset .hljs {
+  color: var(--mymd-text) !important;
+  background: transparent !important;
+}
+
+html body .vditor-reset .hljs-keyword,
+html body .vditor-reset .hljs-selector-tag,
+html body .vditor-reset .hljs-doctag,
+html body .vditor-reset .hljs-meta .hljs-keyword {
+  color: var(--mymd-syn-keyword) !important;
+}
+
+html body .vditor-reset .hljs-string,
+html body .vditor-reset .hljs-regexp,
+html body .vditor-reset .hljs-template-tag,
+html body .vditor-reset .hljs-template-variable,
+html body .vditor-reset .hljs-addition {
+  color: var(--mymd-syn-string) !important;
+}
+
+html body .vditor-reset .hljs-number,
+html body .vditor-reset .hljs-literal,
+html body .vditor-reset .hljs-symbol,
+html body .vditor-reset .hljs-bullet,
+html body .vditor-reset .hljs-variable.constant_ {
+  color: var(--mymd-syn-number) !important;
+}
+
+html body .vditor-reset .hljs-comment,
+html body .vditor-reset .hljs-quote {
+  color: var(--mymd-syn-comment) !important;
+  font-style: italic;
+}
+
+html body .vditor-reset .hljs-tag,
+html body .vditor-reset .hljs-selector-id,
+html body .vditor-reset .hljs-selector-class,
+html body .vditor-reset .hljs-deletion {
+  color: var(--mymd-syn-tag) !important;
+}
+
+html body .vditor-reset .hljs-name,
+html body .vditor-reset .hljs-built_in,
+html body .vditor-reset .hljs-type,
+html body .vditor-reset .hljs-title.class_ {
+  color: var(--mymd-syn-tag) !important;
+}
+
+html body .vditor-reset .hljs-attr,
+html body .vditor-reset .hljs-attribute,
+html body .vditor-reset .hljs-variable,
+html body .vditor-reset .hljs-property,
+html body .vditor-reset .hljs-params,
+html body .vditor-reset .hljs-meta {
+  color: var(--mymd-syn-attr) !important;
+}
+
+html body .vditor-reset .hljs-title,
+html body .vditor-reset .hljs-section,
+html body .vditor-reset .hljs-title.function_,
+html body .vditor-reset .hljs-function .hljs-title {
+  color: var(--mymd-syn-function) !important;
+}
+
+html body .vditor-reset .hljs-link,
+html body .vditor-reset .hljs-meta .hljs-string {
+  color: var(--mymd-syn-meta) !important;
+}
+
+html body .vditor-ir .vditor-ir__marker--heading,
+html body .vditor-ir .vditor-ir__marker--bi,
+html body .vditor-ir .vditor-ir__marker--link,
+html body .vditor-ir .vditor-ir__marker--title,
+html body .vditor-ir .vditor-ir__marker--bracket,
+html body .vditor-ir .vditor-ir__marker--paren {
+  color: var(--mymd-secondary) !important;
+  opacity: 0.55;
+}
+
+html body .vditor-ir .vditor-ir__node--expand .vditor-ir__marker--heading,
+html body .vditor-ir .vditor-ir__node--expand .vditor-ir__marker--bi,
+html body .vditor-ir .vditor-ir__node--expand .vditor-ir__marker--link,
+html body .vditor-ir .vditor-ir__node--expand .vditor-ir__marker--title {
+  color: var(--mymd-accent) !important;
+  opacity: 0.8;
+}
+
+html body .vditor-reset .katex {
+  color: var(--mymd-text);
+}
+
+html body .vditor-reset .footnotes {
+  color: var(--mymd-secondary);
+  border-top-color: var(--mymd-border);
+}
+
+html body .vditor-reset input[type="checkbox"] {
+  accent-color: var(--mymd-accent);
+}
+
+/* Use native macOS tooltips (title attribute) instead of Vditor's CSS tooltips. */
+html body .vditor-tooltipped::before,
+html body .vditor-tooltipped::after,
+html body .vditor-tooltipped:hover::before,
+html body .vditor-tooltipped:hover::after,
+html body .vditor-tooltipped:active::before,
+html body .vditor-tooltipped:active::after,
+html body .vditor-tooltipped:focus::before,
+html body .vditor-tooltipped:focus::after,
+html body .vditor-tooltipped--hover::before,
+html body .vditor-tooltipped--hover::after {
+  display: none !important;
+  content: none !important;
+}
