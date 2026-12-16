@@ -21,6 +21,9 @@ packages:
   swiftmath:
     url: https://github.com/mgriebling/SwiftMath
     exactVersion: 1.7.3
+  mermaidkit:
+    url: https://github.com/2389-research/MermaidKit
+    exactVersion: 2.13.0
 targets:
   MyMdApp:
     type: application
@@ -55,6 +58,8 @@ targets:
         embed: true
       - package: swiftmath
         product: SwiftMath
+      - package: mermaidkit
+        product: MermaidRender
   MyMdAppQuickLook:
     type: app-extension
     platform: macOS

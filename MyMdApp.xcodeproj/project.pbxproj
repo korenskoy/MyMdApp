@@ -15,6 +15,7 @@
 		0BA2C4A173CB1B92FB8355AD /* SwiftMath in Frameworks */ = {isa = PBXBuildFile; productRef = 06D13F5B5842F712CD843468 /* SwiftMath */; };
 		19714C1426D72AE2C76C03C6 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09E0DD0D7E9EF8BEDFA6F03C /* main.swift */; };
 		239C96C2FD177959384CA211 /* CodeHighlighter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 518C69DBABF81EE3B4ADF2A4 /* CodeHighlighter.swift */; };
+		23D6EBA219FE770650318B5B /* MermaidRender in Frameworks */ = {isa = PBXBuildFile; productRef = 72647327FE1433ABC409FF9E /* MermaidRender */; };
 		28D7F3E69E7D4615BCAECC95 /* MyMdAppQuickLook.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0178B5332F50EFC750700597 /* MyMdAppQuickLook.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2B3475774C4BB32CADCB9ECD /* NativeWysiwygView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EF45C9F0BBECC8849C8706D /* NativeWysiwygView.swift */; };
 		2DE538C34C7B9656B57CF300 /* StartScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AE75B4D7DE323A08B637277 /* StartScreenView.swift */; };
@@ -133,6 +134,7 @@
 				D63469D35F4B526FCDA3BF2B /* MarkdownEngine in Frameworks */,
 				523B18D5445F35846F6E3717 /* MarkdownEngineLatex in Frameworks */,
 				0BA2C4A173CB1B92FB8355AD /* SwiftMath in Frameworks */,
+				23D6EBA219FE770650318B5B /* MermaidRender in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -301,6 +303,7 @@
 				E880F82A2DDE12C15AF63EB8 /* MarkdownEngine */,
 				CAF580AA73BF47D2DDCBBC94 /* MarkdownEngineLatex */,
 				06D13F5B5842F712CD843468 /* SwiftMath */,
+				72647327FE1433ABC409FF9E /* MermaidRender */,
 			);
 			productName = MyMdApp;
 			productReference = 7C37667D7DFC4D3F15805888 /* MyMdApp.app */;
@@ -354,6 +357,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				80C86FE0D1710BEAA216BF05 /* XCRemoteSwiftPackageReference "markdownkit" */,
+				2843AE036A4851135BE4A719 /* XCRemoteSwiftPackageReference "MermaidKit" */,
 				0EAA568C8DE01E4532E6B66A /* XCRemoteSwiftPackageReference "SwiftMath" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -707,6 +711,14 @@
 				version = 1.7.3;
 			};
 		};
+		2843AE036A4851135BE4A719 /* XCRemoteSwiftPackageReference "MermaidKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/2389-research/MermaidKit";
+			requirement = {
+				kind = exactVersion;
+				version = 2.13.0;
+			};
+		};
 		80C86FE0D1710BEAA216BF05 /* XCRemoteSwiftPackageReference "markdownkit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/emdzej/markdownkit";
@@ -722,6 +734,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 0EAA568C8DE01E4532E6B66A /* XCRemoteSwiftPackageReference "SwiftMath" */;
 			productName = SwiftMath;
+		};
+		72647327FE1433ABC409FF9E /* MermaidRender */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2843AE036A4851135BE4A719 /* XCRemoteSwiftPackageReference "MermaidKit" */;
+			productName = MermaidRender;
 		};
 		CAF580AA73BF47D2DDCBBC94 /* MarkdownEngineLatex */ = {
 			isa = XCSwiftPackageProductDependency;

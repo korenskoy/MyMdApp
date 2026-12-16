@@ -111,7 +111,7 @@ The WYSIWYG mode is a native TextKit 2 editor built with [MarkdownKit](https://g
 - Code blocks use the app's own `CodeHighlighter`. Math uses `MarkdownEngineLatex` with [SwiftMath](https://github.com/mgriebling/SwiftMath) (MIT).
 - Local images are loaded by `NativeWysiwygImageProvider` relative to the document; dropped and pasted images use the existing `ImageDropHandler` (`assets/`).
 - MarkdownKit is pinned to a revision in `project.yml`; SwiftMath is pinned to 1.7.3 because 1.8.0 has a line-wrapping regression with the LaTeX bridge. The first build resolves packages from GitHub, so it needs network access, and the dynamic package frameworks are embedded in `MyMdApp.app/Contents/Frameworks`.
-- Mermaid diagrams and link preview cards are not rendered in WYSIWYG yet; Mermaid code blocks show as code there, while the Split preview still renders them with Mermaid.js.
+- Mermaid diagrams render natively in WYSIWYG through [MermaidKit](https://github.com/2389-research/MermaidKit) (pinned to 2.13.0), using the app palette for light and dark themes. Link preview cards are not rendered in WYSIWYG yet.
 
 ### Quick Look
 
@@ -124,7 +124,7 @@ The WYSIWYG mode is a native TextKit 2 editor built with [MarkdownKit](https://g
 ## Known limitations
 
 - MarkdownKit is pre-1.0; the dependency is pinned to a specific revision and may need review before updating.
-- Mermaid diagrams (and link preview cards) are not rendered in WYSIWYG mode yet; use Split preview for Mermaid. Tables, task lists, frontmatter, code blocks and LaTeX render natively.
+- Tables, task lists, frontmatter, code blocks, LaTeX and Mermaid diagrams render natively in WYSIWYG. Link preview cards are not shown there yet.
 - The WYSIWYG editor always wraps text and has no line-number gutter; word wrap and line numbers remain source-editor features.
 - Quick Look handling for `.md` depends on the Obsidian workaround described above; other apps claiming the same UTI in the future may need the same treatment.
 - There is no checked-in test target. The project was tested locally with AppKit/WKWebView test harnesses and offscreen UI snapshots; `scripts/build-dmg.sh` checks the produced bundle.

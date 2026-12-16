@@ -3,6 +3,7 @@ import Combine
 import Foundation
 import MarkdownEngine
 import MarkdownEngineLatex
+import MermaidRender
 import SwiftUI
 
 // MARK: - Image provider
@@ -118,15 +119,119 @@ final class NativeWysiwygHighlighter: SyntaxHighlighter, @unchecked Sendable {
     var appearanceDidChangeNotification: Notification.Name? { nil }
 }
 
+// MARK: - Diagram renderer
+
+private struct DiagramBox: @unchecked Sendable {
+    let image: NSImage?
+}
+
+final class NativeWysiwygDiagramRenderer: DiagramRenderer, @unchecked Sendable {
+    private struct Entry {
+        let image: NSImage?
+    }
+
+    private struct RenderKey: Hashable {
+        let theme: String
+        let source: String
+    }
+
+    private let lock = NSLock()
+    private var theme: DiagramTheme
+    private var cache: [RenderKey: Entry] = [:]
+    private var inFlight: Set<RenderKey> = []
+    private var version = 0
+    var onUpdate: (() -> Void)?
+
+    init(palette: Palette) {
+        theme = Self.makeTheme(palette)
+    }
+
+    func setPalette(_ palette: Palette) {
+        let newTheme = Self.makeTheme(palette)
+        lock.lock()
+        let changed = newTheme.fingerprint != theme.fingerprint
+        if changed {
+            theme = newTheme
+            version &+= 1
+        }
+        lock.unlock()
+    }
+
+    func supports(language: String) -> Bool {
+        language.lowercased() == "mermaid"
+    }
+
+    func image(language: String, source: String, maxWidth: CGFloat, theme editorTheme: MarkdownEditorTheme) -> DiagramImage? {
+        guard supports(language: language) else { return nil }
+        let trimmed = source.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+
+        lock.lock()
+        let currentTheme = theme
+        let key = RenderKey(theme: currentTheme.fingerprint, source: source)
+        if let entry = cache[key] {
+            lock.unlock()
+            guard let image = entry.image else { return nil }
+            return DiagramImage(image: image, size: image.size)
+        }
+        if inFlight.contains(key) {
+            lock.unlock()
+            return nil
+        }
+        inFlight.insert(key)
+        lock.unlock()
+
+        let renderer = self
+        Task.detached(priority: .userInitiated) {
+            let image = MermaidRenderer.image(source: source, theme: currentTheme)
+            let box = DiagramBox(image: image)
+            await MainActor.run {
+                renderer.finish(key: key, image: box.image)
+            }
+        }
+        return nil
+    }
+
+    @MainActor
+    private func finish(key: RenderKey, image: NSImage?) {
+        lock.lock()
+        cache[key] = Entry(image: image)
+        inFlight.remove(key)
+        version &+= 1
+        lock.unlock()
+        onUpdate?()
+    }
+
+    func fingerprint() -> AnyHashable {
+        lock.lock()
+        defer { lock.unlock() }
+        return version
+    }
+
+    private static func makeTheme(_ palette: Palette) -> DiagramTheme {
+        DiagramTheme(
+            ink: palette.text,
+            secondaryTextColor: palette.secondaryText,
+            tertiaryTextColor: palette.secondaryText.withAlphaComponent(0.6),
+            canvas: palette.background,
+            accent: palette.accent,
+            hairline: palette.border,
+            prefersDark: palette.isDark
+        )
+    }
+}
+
 // MARK: - Model
 
 final class NativeWysiwygModel: ObservableObject {
     weak var document: MarkdownDocument?
     @Published var text: String
+    @Published private(set) var diagramRevision = 0
     let controller: MarkdownEditorController
 
     private let imageProvider = NativeWysiwygImageProvider(baseDir: "")
     private let latexRenderer = SwiftMathBridge()
+    private let diagramRenderer = NativeWysiwygDiagramRenderer(palette: ThemeManager.shared.palette)
     private var flushWork: DispatchWorkItem?
     private var pendingFlush = false
     private var isApplyingExternal = false
@@ -136,6 +241,9 @@ final class NativeWysiwygModel: ObservableObject {
         self.document = document
         self.text = document.sourceText
         self.controller = MainActor.assumeIsolated { MarkdownEditorController() }
+        diagramRenderer.onUpdate = { [weak self] in
+            self?.diagramRevision &+= 1
+        }
     }
 
     // MARK: Document sync
@@ -225,6 +333,8 @@ final class NativeWysiwygModel: ObservableObject {
         theme.cardBackground = palette.surface
         theme.cardBorder = palette.border
 
+        diagramRenderer.setPalette(palette)
+
         var config = MarkdownEditorConfiguration.default
         config.theme = theme
         config.readingWidth = 860
@@ -237,6 +347,7 @@ final class NativeWysiwygModel: ObservableObject {
         config.services.images = imageProvider
         config.services.syntaxHighlighter = NativeWysiwygHighlighter(palette: palette)
         config.services.latex = latexRenderer
+        config.services.diagrams = diagramRenderer
         config.appearanceRevision = [
             palette.background.hexString,
             palette.surface.hexString,

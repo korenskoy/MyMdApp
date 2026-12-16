@@ -17,7 +17,7 @@ A native macOS editor and viewer for Markdown files. I made it for notes, specs 
 - Quick Look extension for Finder: press Space on a `.md` or `.mdx` file to see the rendered preview. The switch is in **Settings → General → Quick Look in Finder**.
 - Light, dark and system themes. Custom colors, editor and preview fonts, line numbers and word wrap.
 - English and Russian interface.
-- Works offline. No accounts and no telemetry. Preview libraries are bundled with the app.
+- Works offline. No accounts and no telemetry. Preview libraries and the native Mermaid renderer are bundled with the app.
 
 ## Requirements
 

@@ -48,6 +48,6 @@ The view mode is stored in `UserDefaults`.
 
 ## Known trade-offs
 
-- MarkdownKit is pre-1.0 and pinned by revision; Mermaid diagrams are not rendered in WYSIWYG yet (Split preview renders them).
+- MarkdownKit is pre-1.0 and pinned by revision. WYSIWYG renders Mermaid natively via MermaidKit; the Split preview still uses Mermaid.js.
 - Image drop and paste are source-editor features.
 - Find and the app's formatting toolbar are hidden in WYSIWYG mode.
