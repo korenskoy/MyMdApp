@@ -356,7 +356,7 @@
 			mainGroup = EA2CC7C8001146CF9A7E1271;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				80C86FE0D1710BEAA216BF05 /* XCRemoteSwiftPackageReference "markdownkit" */,
+				D27B3080D2019CFC476AFC66 /* XCRemoteSwiftPackageReference "markdownkit" */,
 				2843AE036A4851135BE4A719 /* XCRemoteSwiftPackageReference "MermaidKit" */,
 				0EAA568C8DE01E4532E6B66A /* XCRemoteSwiftPackageReference "SwiftMath" */,
 			);
@@ -719,12 +719,12 @@
 				version = 2.13.0;
 			};
 		};
-		80C86FE0D1710BEAA216BF05 /* XCRemoteSwiftPackageReference "markdownkit" */ = {
+		D27B3080D2019CFC476AFC66 /* XCRemoteSwiftPackageReference "markdownkit" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/emdzej/markdownkit";
+			repositoryURL = "https://github.com/korenskoy/markdownkit";
 			requirement = {
 				kind = revision;
-				revision = f9ba08545d57101846aaebaa473553198b4cb751;
+				revision = 5fc5b88f360e726d88a74a779755173f2b20c21d;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -742,12 +742,12 @@
 		};
 		CAF580AA73BF47D2DDCBBC94 /* MarkdownEngineLatex */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 80C86FE0D1710BEAA216BF05 /* XCRemoteSwiftPackageReference "markdownkit" */;
+			package = D27B3080D2019CFC476AFC66 /* XCRemoteSwiftPackageReference "markdownkit" */;
 			productName = MarkdownEngineLatex;
 		};
 		E880F82A2DDE12C15AF63EB8 /* MarkdownEngine */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 80C86FE0D1710BEAA216BF05 /* XCRemoteSwiftPackageReference "markdownkit" */;
+			package = D27B3080D2019CFC476AFC66 /* XCRemoteSwiftPackageReference "markdownkit" */;
 			productName = MarkdownEngine;
 		};
 /* End XCSwiftPackageProductDependency section */

@@ -16,8 +16,8 @@ settings:
     DEAD_CODE_STRIPPING: YES
 packages:
   markdownkit:
-    url: https://github.com/emdzej/markdownkit
-    revision: f9ba08545d57101846aaebaa473553198b4cb751
+    url: https://github.com/korenskoy/markdownkit
+    revision: 5fc5b88f360e726d88a74a779755173f2b20c21d
   swiftmath:
     url: https://github.com/mgriebling/SwiftMath
     exactVersion: 1.7.3

@@ -1,5 +1,5 @@
 {
-  "originHash" : "f2bd2761bd376d410426e0d0205692ea2a278c0ce669c2a834c309ad9bbd1359",
+  "originHash" : "18c5e4697c936ff01b0ab4fe7decb5580f333fc404ea0ca3f3cc4cb25a142338",
   "pins" : [
     {
       "identity" : "highlighterswift",
@@ -13,9 +13,9 @@
     {
       "identity" : "markdownkit",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/emdzej/markdownkit",
+      "location" : "https://github.com/korenskoy/markdownkit",
       "state" : {
-        "revision" : "f9ba08545d57101846aaebaa473553198b4cb751"
+        "revision" : "5fc5b88f360e726d88a74a779755173f2b20c21d"
       }
     },
     {
