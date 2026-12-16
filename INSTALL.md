@@ -111,7 +111,7 @@ The WYSIWYG mode is a native TextKit 2 editor built with [MarkdownKit](https://g
 - Code blocks use the app's own `CodeHighlighter`. Math uses `MarkdownEngineLatex` with [SwiftMath](https://github.com/mgriebling/SwiftMath) (MIT).
 - Local images are loaded by `NativeWysiwygImageProvider` relative to the document; dropped and pasted images use the existing `ImageDropHandler` (`assets/`).
 - MarkdownKit is pinned to a revision in `project.yml`; SwiftMath is pinned to 1.7.3 because 1.8.0 has a line-wrapping regression with the LaTeX bridge. The first build resolves packages from GitHub, so it needs network access, and the dynamic package frameworks are embedded in `MyMdApp.app/Contents/Frameworks`.
-- Mermaid diagrams render natively in WYSIWYG through [MermaidKit](https://github.com/2389-research/MermaidKit) (pinned to 2.13.0), using the app palette for light and dark themes. Link preview cards are not rendered in WYSIWYG yet.
+- Mermaid diagrams render natively in WYSIWYG through [MermaidKit](https://github.com/2389-research/MermaidKit) (MIT, pinned to 2.13.0), using the app palette for light and dark themes. Link preview cards are not rendered in WYSIWYG yet.
 
 ### Quick Look
 
