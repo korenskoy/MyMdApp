@@ -31,7 +31,7 @@ final class MarkdownDocument: ObservableObject, Identifiable {
 
     private var _editorController: EditorController?
     private var _previewController: PreviewController?
-    private var _wysiwygController: WysiwygController?
+    private var _nativeWysiwygModel: NativeWysiwygModel?
 
     var displayName: String {
         fileURL?.lastPathComponent ?? L10n.t("untitled")
@@ -55,17 +55,25 @@ final class MarkdownDocument: ObservableObject, Identifiable {
 
     var existingPreviewController: PreviewController? { _previewController }
 
-    var wysiwygController: WysiwygController {
-        if let existing = _wysiwygController { return existing }
-        let controller = WysiwygController(document: self)
-        _wysiwygController = controller
-        return controller
+    var nativeWysiwygModel: NativeWysiwygModel {
+        if let existing = _nativeWysiwygModel { return existing }
+        let model = NativeWysiwygModel(document: self)
+        _nativeWysiwygModel = model
+        return model
     }
 
-    var existingWysiwygController: WysiwygController? { _wysiwygController }
+    var existingNativeWysiwygModel: NativeWysiwygModel? { _nativeWysiwygModel }
+
+    /// Text held by the source editor (or the last known text when no editor exists yet).
+    var sourceText: String {
+        _editorController?.currentText ?? storedText
+    }
 
     var currentText: String {
-        _editorController?.currentText ?? storedText
+        if let model = _nativeWysiwygModel, model.isActive {
+            return model.text
+        }
+        return sourceText
     }
 
     init(url: URL, recordRecent: Bool = true) throws {
@@ -89,7 +97,6 @@ final class MarkdownDocument: ObservableObject, Identifiable {
     deinit {
         fileWatcher?.stop()
         _previewController?.teardown()
-        _wysiwygController?.teardown()
     }
 
     private static func decode(_ data: Data) -> (text: String, hasBOM: Bool) {
@@ -146,19 +153,27 @@ final class MarkdownDocument: ObservableObject, Identifiable {
         editorController.toggleTask(atLine: line)
     }
 
-    /// Applies Markdown text produced by the WYSIWYG editor to the underlying source
-    /// editor without feeding the change back into the web view.
-    func applyWysiwygText(_ text: String) {
-        if text == currentText { return }
+    /// Called by the native WYSIWYG editor as soon as the user changes the text.
+    func nativeWysiwygDidChange() {
+        if !isDirty {
+            isDirty = true
+            session?.documentStateDidChange()
+        }
+    }
+
+    /// Pushes the native WYSIWYG text into the source editor without marking the
+    /// document dirty (the WYSIWYG editor already did that).
+    func applyWysiwygTextToSource(_ text: String) {
         if let editor = _editorController {
             editor.replaceTextFromWYSIWYG(text)
         } else {
             storedText = text
         }
-        if !isDirty {
-            isDirty = true
-            session?.documentStateDidChange()
-        }
+    }
+
+    /// Flushes pending WYSIWYG edits before switching back to the source editor.
+    func flushNativeWysiwyg() {
+        _nativeWysiwygModel?.flushNow()
     }
 
     // MARK: - Saving
@@ -185,6 +200,7 @@ final class MarkdownDocument: ObservableObject, Identifiable {
     @discardableResult
     private func write(to url: URL, isSaveAs: Bool) -> Bool {
         let text = currentText
+        _nativeWysiwygModel?.flushNow()
         let output = lineEnding == .crlf ? text.replacingOccurrences(of: "\n", with: "\r\n") : text
         var data = Data()
         if hasBOM { data.append(contentsOf: [0xEF, 0xBB, 0xBF]) }
@@ -279,7 +295,7 @@ final class MarkdownDocument: ObservableObject, Identifiable {
         if isDirty { isDirty = false }
 
         _editorController?.replaceTextFromDisk(text)
-        _wysiwygController?.applyExternalText(text)
+        _nativeWysiwygModel?.applyExternalText(text)
         _previewController?.renderNow()
         session?.documentStateDidChange()
     }

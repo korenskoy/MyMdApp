@@ -48,10 +48,12 @@ if [[ ! -f "$APP_PATH/Contents/Resources/web/index.html" ]]; then
     echo "error: web preview resources missing from bundle" >&2
     exit 1
 fi
-if [[ ! -f "$APP_PATH/Contents/Resources/web/wysiwyg.html" || ! -f "$APP_PATH/Contents/Resources/web/wysiwyg.js" ]]; then
-    echo "error: WYSIWYG resources missing from bundle" >&2
-    exit 1
-fi
+for framework in MarkdownEngine MarkdownEngineCore MarkdownEngineLatex; do
+    if [[ ! -d "$APP_PATH/Contents/Frameworks/$framework.framework" ]]; then
+        echo "error: $framework.framework missing from bundle" >&2
+        exit 1
+    fi
+done
 QUICKLOOK_APPEX="$APP_PATH/Contents/PlugIns/MyMdAppQuickLook.appex"
 if [[ ! -f "$QUICKLOOK_APPEX/Contents/Info.plist" || ! -f "$QUICKLOOK_APPEX/Contents/Resources/web/index.html" ]]; then
     echo "error: Quick Look extension missing or incomplete in bundle" >&2

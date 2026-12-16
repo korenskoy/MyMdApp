@@ -12,9 +12,11 @@
 		04922391B7B62F60AF651CA4 /* WindowRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 317A2D7496E6A068911914FC /* WindowRootView.swift */; };
 		07306C142A58D2D8B9BF076E /* TabBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25BE077D64C61567CE5E4BCD /* TabBarView.swift */; };
 		0B46731EBE015A6E1353BEA0 /* MarkdownBlocks.swift in Sources */ = {isa = PBXBuildFile; fileRef = E289CB332748B7C092F73489 /* MarkdownBlocks.swift */; };
+		0BA2C4A173CB1B92FB8355AD /* SwiftMath in Frameworks */ = {isa = PBXBuildFile; productRef = 06D13F5B5842F712CD843468 /* SwiftMath */; };
 		19714C1426D72AE2C76C03C6 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09E0DD0D7E9EF8BEDFA6F03C /* main.swift */; };
 		239C96C2FD177959384CA211 /* CodeHighlighter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 518C69DBABF81EE3B4ADF2A4 /* CodeHighlighter.swift */; };
 		28D7F3E69E7D4615BCAECC95 /* MyMdAppQuickLook.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0178B5332F50EFC750700597 /* MyMdAppQuickLook.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2B3475774C4BB32CADCB9ECD /* NativeWysiwygView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EF45C9F0BBECC8849C8706D /* NativeWysiwygView.swift */; };
 		2DE538C34C7B9656B57CF300 /* StartScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AE75B4D7DE323A08B637277 /* StartScreenView.swift */; };
 		2E2F8489CC2EAF6158DFF96A /* WindowSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70A65A85F0CDD18221CF3DB /* WindowSession.swift */; };
 		3005AD2D163B43D3A378BC18 /* FileWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1967C9661058D6D8AF6A5D72 /* FileWatcher.swift */; };
@@ -22,14 +24,16 @@
 		3B038420F3455330397F57E1 /* MarkdownDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDCAF10151DB726C1158D87E /* MarkdownDocument.swift */; };
 		3F02BE354B09ACE1E615438E /* web in Resources */ = {isa = PBXBuildFile; fileRef = 252FA8C36878E8C87510F58C /* web */; };
 		42D434DFBBA9846EFDFA628A /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 843CA8318991D74AF2D70316 /* SettingsStore.swift */; };
-		4F247B010C527CB26FD110A6 /* WysiwygController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1674FA90BDBA8A4A9DAD4FC0 /* WysiwygController.swift */; };
+		523B18D5445F35846F6E3717 /* MarkdownEngineLatex in Frameworks */ = {isa = PBXBuildFile; productRef = CAF580AA73BF47D2DDCBBC94 /* MarkdownEngineLatex */; };
 		5AAAC7F8406FDD735253A1A6 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 493E21D39BAF5D9043238DD0 /* SettingsView.swift */; };
+		6C00990DEB9B4BB3ED0AA893 /* MarkdownEngineLatex in Embed Frameworks */ = {isa = PBXBuildFile; productRef = CAF580AA73BF47D2DDCBBC94 /* MarkdownEngineLatex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		74FF4E9726DF275FAE631A4A /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6845FE8382AFD0A9DFFCD8 /* SessionStore.swift */; };
 		750284C8503613B81DFA1AB2 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACE6F9969B0AF070F40B4168 /* AppDelegate.swift */; };
 		7BE99CFC411438337564A554 /* PreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33335E1999745B3FEF376BD1 /* PreviewViewController.swift */; };
 		8739CBB23852562C4100DFFD /* EditorSyntax.swift in Sources */ = {isa = PBXBuildFile; fileRef = 541AB1F19E5604C49B405D67 /* EditorSyntax.swift */; };
 		8C4D8AAA187E40C8A79FC667 /* DocumentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1852052DD0D17AA133B87A8C /* DocumentView.swift */; };
 		8CE522E2B2CA031F5714BB67 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 7734C0E7DB4E053E2A59D4FD /* AppIcon.icns */; };
+		92BA90F9EEA3EE44B6603F08 /* MarkdownEngine in Embed Frameworks */ = {isa = PBXBuildFile; productRef = E880F82A2DDE12C15AF63EB8 /* MarkdownEngine */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		9C2E49D7028834F0F8501626 /* WindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67CF14D0C480B76B20BC43A7 /* WindowManager.swift */; };
 		A09408FD6A4176A81CF6E836 /* MarkdownEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80EC5D51974309ADE07594F3 /* MarkdownEditorView.swift */; };
 		AB4DB4CD47435D18D286A5AD /* web in Resources */ = {isa = PBXBuildFile; fileRef = 252FA8C36878E8C87510F58C /* web */; };
@@ -38,6 +42,7 @@
 		B32C12990744F10855C15CFA /* EditorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 921B5E64FB6B449EAC5DE0CE /* EditorController.swift */; };
 		BC029EC66BA5C93D5BD5F122 /* PreviewWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7401540D5542BEA551C45785 /* PreviewWebView.swift */; };
 		D3AA510E394831A57106C162 /* MarkdownTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6911E6DFA988747202A65089 /* MarkdownTextView.swift */; };
+		D63469D35F4B526FCDA3BF2B /* MarkdownEngine in Frameworks */ = {isa = PBXBuildFile; productRef = E880F82A2DDE12C15AF63EB8 /* MarkdownEngine */; };
 		F330BFD7F6173E435A279689 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78DEF7CC0B2E042EA8C1E67C /* L10n.swift */; };
 		F9A155BC30136A6722945544 /* PreviewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6B41E56CEE86975C1CFCA4 /* PreviewController.swift */; };
 		F9F343417FB4F3A8C886BA94 /* QuickLookManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57E77F78A417F4F1EA8F6688 /* QuickLookManager.swift */; };
@@ -55,6 +60,18 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		8C2FD4EC87DBA36453B608BD /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				92BA90F9EEA3EE44B6603F08 /* MarkdownEngine in Embed Frameworks */,
+				6C00990DEB9B4BB3ED0AA893 /* MarkdownEngineLatex in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C82C8FB4C662E36ED1956655 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -74,13 +91,13 @@
 		0A0B81FED496E4CA7143C917 /* MainWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowController.swift; sourceTree = "<group>"; };
 		0D9AEC3AE1EFE51EF3D567D5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		0FA894022CFD4A60D0A47DFC /* RecentFilesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentFilesStore.swift; sourceTree = "<group>"; };
-		1674FA90BDBA8A4A9DAD4FC0 /* WysiwygController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WysiwygController.swift; sourceTree = "<group>"; };
 		1852052DD0D17AA133B87A8C /* DocumentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentView.swift; sourceTree = "<group>"; };
 		1967C9661058D6D8AF6A5D72 /* FileWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileWatcher.swift; sourceTree = "<group>"; };
 		252FA8C36878E8C87510F58C /* web */ = {isa = PBXFileReference; lastKnownFileType = folder; name = web; path = MyMdApp/Resources/web; sourceTree = SOURCE_ROOT; };
 		25BE077D64C61567CE5E4BCD /* TabBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarView.swift; sourceTree = "<group>"; };
 		317A2D7496E6A068911914FC /* WindowRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowRootView.swift; sourceTree = "<group>"; };
 		33335E1999745B3FEF376BD1 /* PreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewViewController.swift; sourceTree = "<group>"; };
+		3EF45C9F0BBECC8849C8706D /* NativeWysiwygView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeWysiwygView.swift; sourceTree = "<group>"; };
 		493E21D39BAF5D9043238DD0 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		4B31428F45D879B0D49614E7 /* TabDrag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabDrag.swift; sourceTree = "<group>"; };
 		518C69DBABF81EE3B4ADF2A4 /* CodeHighlighter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeHighlighter.swift; sourceTree = "<group>"; };
@@ -107,6 +124,19 @@
 		EF6845FE8382AFD0A9DFFCD8 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
 		F70A65A85F0CDD18221CF3DB /* WindowSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowSession.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DA0CF5F27CE57ACA8A64AC95 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D63469D35F4B526FCDA3BF2B /* MarkdownEngine in Frameworks */,
+				523B18D5445F35846F6E3717 /* MarkdownEngineLatex in Frameworks */,
+				0BA2C4A173CB1B92FB8355AD /* SwiftMath in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		12B59804473B30EEB0222119 /* MyMdAppQuickLook */ = {
@@ -139,7 +169,7 @@
 		48CE76E28336E0735DCDD52B /* Wysiwyg */ = {
 			isa = PBXGroup;
 			children = (
-				1674FA90BDBA8A4A9DAD4FC0 /* WysiwygController.swift */,
+				3EF45C9F0BBECC8849C8706D /* NativeWysiwygView.swift */,
 			);
 			path = Wysiwyg;
 			sourceTree = "<group>";
@@ -257,7 +287,9 @@
 			buildPhases = (
 				5E0779ED5A6C54B1D7E67197 /* Sources */,
 				BBA87D830194392B2458CE09 /* Resources */,
+				DA0CF5F27CE57ACA8A64AC95 /* Frameworks */,
 				C82C8FB4C662E36ED1956655 /* Embed Foundation Extensions */,
+				8C2FD4EC87DBA36453B608BD /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -266,6 +298,9 @@
 			);
 			name = MyMdApp;
 			packageProductDependencies = (
+				E880F82A2DDE12C15AF63EB8 /* MarkdownEngine */,
+				CAF580AA73BF47D2DDCBBC94 /* MarkdownEngineLatex */,
+				06D13F5B5842F712CD843468 /* SwiftMath */,
 			);
 			productName = MyMdApp;
 			productReference = 7C37667D7DFC4D3F15805888 /* MyMdApp.app */;
@@ -317,6 +352,10 @@
 			);
 			mainGroup = EA2CC7C8001146CF9A7E1271;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				80C86FE0D1710BEAA216BF05 /* XCRemoteSwiftPackageReference "markdownkit" */,
+				0EAA568C8DE01E4532E6B66A /* XCRemoteSwiftPackageReference "SwiftMath" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = CD901DC195976BF786B5AF71 /* Products */;
 			projectDirPath = "";
@@ -375,6 +414,7 @@
 				3B038420F3455330397F57E1 /* MarkdownDocument.swift in Sources */,
 				A09408FD6A4176A81CF6E836 /* MarkdownEditorView.swift in Sources */,
 				D3AA510E394831A57106C162 /* MarkdownTextView.swift in Sources */,
+				2B3475774C4BB32CADCB9ECD /* NativeWysiwygView.swift in Sources */,
 				F9A155BC30136A6722945544 /* PreviewController.swift in Sources */,
 				BC029EC66BA5C93D5BD5F122 /* PreviewWebView.swift in Sources */,
 				F9F343417FB4F3A8C886BA94 /* QuickLookManager.swift in Sources */,
@@ -389,7 +429,6 @@
 				9C2E49D7028834F0F8501626 /* WindowManager.swift in Sources */,
 				04922391B7B62F60AF651CA4 /* WindowRootView.swift in Sources */,
 				2E2F8489CC2EAF6158DFF96A /* WindowSession.swift in Sources */,
-				4F247B010C527CB26FD110A6 /* WysiwygController.swift in Sources */,
 				19714C1426D72AE2C76C03C6 /* main.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -658,6 +697,43 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0EAA568C8DE01E4532E6B66A /* XCRemoteSwiftPackageReference "SwiftMath" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mgriebling/SwiftMath";
+			requirement = {
+				kind = exactVersion;
+				version = 1.7.3;
+			};
+		};
+		80C86FE0D1710BEAA216BF05 /* XCRemoteSwiftPackageReference "markdownkit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/emdzej/markdownkit";
+			requirement = {
+				kind = revision;
+				revision = f9ba08545d57101846aaebaa473553198b4cb751;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		06D13F5B5842F712CD843468 /* SwiftMath */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0EAA568C8DE01E4532E6B66A /* XCRemoteSwiftPackageReference "SwiftMath" */;
+			productName = SwiftMath;
+		};
+		CAF580AA73BF47D2DDCBBC94 /* MarkdownEngineLatex */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 80C86FE0D1710BEAA216BF05 /* XCRemoteSwiftPackageReference "markdownkit" */;
+			productName = MarkdownEngineLatex;
+		};
+		E880F82A2DDE12C15AF63EB8 /* MarkdownEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 80C86FE0D1710BEAA216BF05 /* XCRemoteSwiftPackageReference "markdownkit" */;
+			productName = MarkdownEngine;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 254FA4454D1AE16DFF4B3823 /* Project object */;
 }

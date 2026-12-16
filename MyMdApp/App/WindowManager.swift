@@ -321,8 +321,8 @@ final class WindowManager {
         if doc.isDirty, !confirmCloseDocuments([doc], window: session.windowController?.window) {
             return
         }
+        doc.flushNativeWysiwyg()
         doc.existingPreviewController?.teardown()
-        doc.existingWysiwygController?.teardown()
         session.remove(doc)
         if session.tabs.isEmpty {
             RecentFilesStore.shared.pruneMissing()
@@ -428,10 +428,6 @@ final class WindowManager {
     }
 
     func performUndo() {
-        if SettingsStore.shared.viewMode == .wysiwyg {
-            activeDocument?.existingWysiwygController?.undo()
-            return
-        }
         if let responder = NSApp.keyWindow?.firstResponder as? NSResponder,
            responder.tryToPerform(NSSelectorFromString("undo:"), with: nil) {
             return
@@ -440,10 +436,6 @@ final class WindowManager {
     }
 
     func performRedo() {
-        if SettingsStore.shared.viewMode == .wysiwyg {
-            activeDocument?.existingWysiwygController?.redo()
-            return
-        }
         if let responder = NSApp.keyWindow?.firstResponder as? NSResponder,
            responder.tryToPerform(NSSelectorFromString("redo:"), with: nil) {
             return
@@ -453,7 +445,7 @@ final class WindowManager {
 
     func performFormat(_ command: FormatCommand) {
         if SettingsStore.shared.viewMode == .wysiwyg {
-            activeDocument?.existingWysiwygController?.apply(command)
+            activeDocument?.existingNativeWysiwygModel?.apply(command)
             return
         }
         activeEditor?.apply(command)

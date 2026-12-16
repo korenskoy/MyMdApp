@@ -298,7 +298,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
     // MARK: - Find actions
 
     @objc private func findAction(_ sender: NSMenuItem) {
-        guard SettingsStore.shared.viewMode != .wysiwyg else { return }
+        if SettingsStore.shared.viewMode == .wysiwyg {
+            guard let model = WindowManager.shared.activeDocument?.existingNativeWysiwygModel else { return }
+            let action = NSTextFinder.Action(rawValue: sender.tag)
+            if action == .showReplaceInterface {
+                model.showFind(replacing: true)
+            } else if action == .showFindInterface {
+                model.showFind(replacing: false)
+            } else {
+                model.focus()
+                NSApp.sendAction(NSSelectorFromString("performTextFinderAction:"), to: nil, from: sender)
+            }
+            return
+        }
         guard let editor = WindowManager.shared.activeEditor else { return }
         editor.textView.window?.makeFirstResponder(editor.textView)
         editor.textView.performTextFinderAction(sender)
@@ -354,7 +366,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         let action = menuItem.action
         switch action {
         case #selector(findAction(_:)):
-            return WindowManager.shared.activeEditor != nil && SettingsStore.shared.viewMode != .wysiwyg
+            return WindowManager.shared.activeDocument != nil
         case #selector(undo(_:)), #selector(redo(_:)):
             return WindowManager.shared.activeDocument != nil
         case #selector(formatBoldAction(_:)), #selector(formatItalicAction(_:)), #selector(formatStrikethroughAction(_:)),

@@ -5,8 +5,11 @@ struct MarkdownEditorView: NSViewRepresentable {
     let document: MarkdownDocument
 
     func makeNSView(context: Context) -> NSScrollView {
-        document.editorController.scrollView
+        document.flushNativeWysiwyg()
+        return document.editorController.scrollView
     }
 
-    func updateNSView(_ nsView: NSScrollView, context: Context) {}
+    func updateNSView(_ nsView: NSScrollView, context: Context) {
+        document.flushNativeWysiwyg()
+    }
 }

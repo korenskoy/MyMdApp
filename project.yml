@@ -14,6 +14,13 @@ settings:
     ENABLE_HARDENED_RUNTIME: NO
     ENABLE_APP_SANDBOX: NO
     DEAD_CODE_STRIPPING: YES
+packages:
+  markdownkit:
+    url: https://github.com/emdzej/markdownkit
+    revision: f9ba08545d57101846aaebaa473553198b4cb751
+  swiftmath:
+    url: https://github.com/mgriebling/SwiftMath
+    exactVersion: 1.7.3
 targets:
   MyMdApp:
     type: application
@@ -40,6 +47,14 @@ targets:
     dependencies:
       - target: MyMdAppQuickLook
         embed: true
+      - package: markdownkit
+        product: MarkdownEngine
+        embed: true
+      - package: markdownkit
+        product: MarkdownEngineLatex
+        embed: true
+      - package: swiftmath
+        product: SwiftMath
   MyMdAppQuickLook:
     type: app-extension
     platform: macOS

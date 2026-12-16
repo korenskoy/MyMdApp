@@ -10,10 +10,9 @@ struct DocumentView: View {
     var body: some View {
         let palette = theme.palette
         let editor = doc.editorController
+        let wysiwyg = settings.viewMode == .wysiwyg ? doc.nativeWysiwygModel : nil
         VStack(spacing: 0) {
-            if settings.viewMode != .wysiwyg {
-                FormattingToolbar(editor: editor)
-            }
+            FormattingToolbar(editor: editor, wysiwyg: wysiwyg)
             if doc.externalState != .none {
                 ExternalBannerView(doc: doc)
             }
@@ -30,7 +29,7 @@ struct DocumentView: View {
         if settings.viewMode == .source {
             MarkdownEditorView(document: doc)
         } else if settings.viewMode == .wysiwyg {
-            WysiwygView(document: doc)
+            NativeWysiwygView(document: doc)
         } else {
             SplitContentView(doc: doc, session: session)
         }
@@ -39,41 +38,51 @@ struct DocumentView: View {
 
 struct FormattingToolbar: View {
     let editor: EditorController
+    var wysiwyg: NativeWysiwygModel? = nil
     @EnvironmentObject var settings: SettingsStore
     @EnvironmentObject var theme: ThemeManager
 
     var body: some View {
         let palette = theme.palette
+        let isWysiwyg = wysiwyg != nil
         HStack(spacing: 2) {
-            ToolbarIconButton(icon: "bold", title: L10n.t("toolbar.bold")) { editor.apply(.bold) }
-            ToolbarIconButton(icon: "italic", title: L10n.t("toolbar.italic")) { editor.apply(.italic) }
-            ToolbarIconButton(icon: "strikethrough", title: L10n.t("toolbar.strikethrough")) { editor.apply(.strikethrough) }
+            ToolbarIconButton(icon: "bold", title: L10n.t("toolbar.bold")) { perform(.bold) }
+            ToolbarIconButton(icon: "italic", title: L10n.t("toolbar.italic")) { perform(.italic) }
+            ToolbarIconButton(icon: "strikethrough", title: L10n.t("toolbar.strikethrough")) { perform(.strikethrough) }
             separator(palette)
             headingMenu(palette)
             separator(palette)
-            ToolbarIconButton(icon: "list.bullet", title: L10n.t("toolbar.bulletList")) { editor.apply(.bulletList) }
-            ToolbarIconButton(icon: "list.number", title: L10n.t("toolbar.numberedList")) { editor.apply(.numberedList) }
-            ToolbarIconButton(icon: "checklist", title: L10n.t("toolbar.taskList")) { editor.apply(.taskList) }
-            ToolbarIconButton(icon: "text.quote", title: L10n.t("toolbar.quote")) { editor.apply(.quote) }
+            ToolbarIconButton(icon: "list.bullet", title: L10n.t("toolbar.bulletList")) { perform(.bulletList) }
+            ToolbarIconButton(icon: "list.number", title: L10n.t("toolbar.numberedList")) { perform(.numberedList) }
+            ToolbarIconButton(icon: "checklist", title: L10n.t("toolbar.taskList")) { perform(.taskList) }
+            ToolbarIconButton(icon: "text.quote", title: L10n.t("toolbar.quote")) { perform(.quote) }
             separator(palette)
-            ToolbarIconButton(icon: "link", title: L10n.t("toolbar.link")) { editor.apply(.link) }
-            ToolbarIconButton(icon: "photo", title: L10n.t("toolbar.image")) { editor.apply(.image) }
-            ToolbarIconButton(icon: "chevron.left.forwardslash.chevron.right", title: L10n.t("toolbar.inlineCode")) { editor.apply(.inlineCode) }
-            ToolbarIconButton(icon: "curlybraces", title: L10n.t("toolbar.codeBlock")) { editor.apply(.codeBlock) }
+            ToolbarIconButton(icon: "link", title: L10n.t("toolbar.link")) { perform(.link) }
+            ToolbarIconButton(icon: "photo", title: L10n.t("toolbar.image")) { perform(.image) }
+            ToolbarIconButton(icon: "chevron.left.forwardslash.chevron.right", title: L10n.t("toolbar.inlineCode")) { perform(.inlineCode) }
+            ToolbarIconButton(icon: "curlybraces", title: L10n.t("toolbar.codeBlock")) { perform(.codeBlock) }
             separator(palette)
-            ToolbarIconButton(icon: "tablecells", title: L10n.t("toolbar.table")) { editor.apply(.table) }
-            ToolbarIconButton(icon: "minus", title: L10n.t("toolbar.hr")) { editor.apply(.horizontalRule) }
+            ToolbarIconButton(icon: "tablecells", title: L10n.t("toolbar.table")) { perform(.table) }
+            ToolbarIconButton(icon: "minus", title: L10n.t("toolbar.hr")) { perform(.horizontalRule) }
             Spacer(minLength: 8)
-            ToolbarIconButton(icon: "arrow.turn.down.left", title: L10n.t("toolbar.wrap"), isActive: settings.wrapLines) {
+            ToolbarIconButton(icon: "arrow.turn.down.left", title: L10n.t("toolbar.wrap"), isActive: settings.wrapLines, disabled: isWysiwyg) {
                 settings.wrapLines.toggle()
             }
-            ToolbarIconButton(icon: "number", title: L10n.t("toolbar.lineNumbers"), isActive: settings.showLineNumbers) {
+            ToolbarIconButton(icon: "number", title: L10n.t("toolbar.lineNumbers"), isActive: settings.showLineNumbers, disabled: isWysiwyg) {
                 settings.showLineNumbers.toggle()
             }
         }
         .padding(.horizontal, 10)
         .frame(height: 34)
         .background(palette.backgroundColor)
+    }
+
+    private func perform(_ command: FormatCommand) {
+        if let wysiwyg {
+            wysiwyg.apply(command)
+        } else {
+            editor.apply(command)
+        }
     }
 
     private func separator(_ palette: Palette) -> some View {
@@ -85,10 +94,10 @@ struct FormattingToolbar: View {
 
     private func headingMenu(_ palette: Palette) -> some View {
         Menu {
-            Button(L10n.t("toolbar.normalText")) { editor.apply(.heading(0)) }
+            Button(L10n.t("toolbar.normalText")) { perform(.heading(0)) }
             Divider()
             ForEach(1...6, id: \.self) { level in
-                Button(L10n.t("toolbar.headingLevel", level)) { editor.apply(.heading(level)) }
+                Button(L10n.t("toolbar.headingLevel", level)) { perform(.heading(level)) }
             }
         } label: {
             Image(systemName: "textformat.size")
@@ -109,6 +118,7 @@ struct ToolbarIconButton: View {
     let icon: String
     let title: String
     var isActive = false
+    var disabled = false
     let action: () -> Void
     @EnvironmentObject var theme: ThemeManager
     @State private var hovering = false
@@ -127,6 +137,8 @@ struct ToolbarIconButton: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .disabled(disabled)
+        .opacity(disabled ? 0.4 : 1)
         .onHover { hovering = $0 }
         .help(title)
         .accessibilityLabel(title)

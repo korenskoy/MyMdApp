@@ -8,7 +8,7 @@ A native macOS editor and viewer for Markdown files. I made it for notes, specs 
 
 ## Features
 
-- Three modes: **Source**, **Split** (editor + live preview) and **WYSIWYG** (instant rendering).
+- Three modes: **Source**, **Split** (editor + live preview) and **WYSIWYG** (native instant rendering on TextKit 2).
 - Markdown flavors: GitHub Flavored Markdown, CommonMark and Markdown Extra.
 - Preview with tables, task lists, footnotes, [KaTeX](https://katex.org/) math, [Mermaid](https://mermaid.js.org/) diagrams, syntax highlighting, code copy buttons and heading anchors.
 - Clickable checkboxes in the preview: they update `[ ]` / `[x]` in the source and support Undo.
